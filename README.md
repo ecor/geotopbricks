@@ -1,42 +1,62 @@
+# geotopbricks
+
+[![CRAN status](https://www.r-pkg.org/badges/version/geotopbricks)](https://CRAN.R-project.org/package=geotopbricks)
+[![r-universe](https://ecor.r-universe.dev/badges/geotopbricks)](https://ecor.r-universe.dev/geotopbricks)
 [![DOI](https://zenodo.org/badge/16135363.svg)](https://zenodo.org/badge/latestdoi/16135363)
 
-geotopbricks
-============
-R plug-in 
-Development of CRAN R package geotopbricks (http://cran.r-project.org/web/packages/geotopbricks)
+<p align="center">
+  <img src="inst/sticker/sticker_geotopbricks_v1.png" alt="geotopbricks logo" height="220"/>
+  &nbsp;&nbsp;
+  <img src="inst/sticker/sticker_geotopbricks_v2_.png" alt="geotopbricks logo" height="220"/>
+</p>
 
-To install this package on R fram R console:
+**geotopbricks** is an R plug-in for the distributed hydrological model **[GEOtop](http://www.geotop.org)** (versions 2.x and 3.x). It reads the keywords of a simulation's `geotop.inpts` file and imports GEOtop input and output files into R as raster maps, 3D soil "bricks", time series (`zoo`) and spatial points (`sf`), so that a GEOtop simulation can be set up, inspected and analysed entirely from R.
 
-```{r}
+The package is on [CRAN](https://CRAN.R-project.org/package=geotopbricks) and listed in the CRAN Task View [Hydrology](https://CRAN.R-project.org/view=Hydrology). This repository hosts its development version.
 
->library(devtools)
+## Installation
 
->library(remotes)
+Stable version from CRAN:
 
->install_github("ecor/geotopbricks")
-
+```r
+install.packages("geotopbricks")
 ```
-<img src="inst/sticker/sticker_geotopbricks_v1.png"  width="400"/>
-<img src="inst/sticker/sticker_geotopbricks_v2_.png"  width="400"/>
 
-<!--![image](inst/sticker/sticker_geotopbricks_v2_.png)
-![image](inst/sticker/sticker_geotopbricks_v1.png) -->
+Development version from [r-universe](https://ecor.r-universe.dev/geotopbricks) (binaries, no build tools needed):
 
+```r
+install.packages("geotopbricks", repos = c("https://ecor.r-universe.dev", "https://cloud.r-project.org"))
+```
 
+or from GitHub:
 
-## Getting Started 
+```r
+# install.packages("remotes")
+remotes::install_github("ecor/geotopbricks")
+```
 
-Try to run the following lines of code. More material also on https://github.com/ecor/geotopbricks_doc  .
+## Main functions
 
+| Task | Functions |
+|---|---|
+| Read keywords of `geotop.inpts` (numbers, dates, file names, maps, tables, time series) | `get.geotop.inpts.keyword.value()`, `declared.geotop.inpts.keywords()` |
+| Import soil 3D outputs (tensors) and 2D output maps | `brickFromOutputSoil3DTensor()`, `rasterFromOutput2DMap()`, `pointer.to.maps.xy.time()`, `pointer.to.maps.xyz.time()` |
+| Work with soil bricks at depth | `getvalues.brick.at.depth()`, `vertical.aggregate.brick.within.depth()`, class `GeotopRasterBrick` with `brick()`, `plot()`, `KML()` and arithmetic methods |
+| Meteorological stations and control points as `sf` objects | `get.geotop.points()` |
+| Read / write ASCII grids and vectorized bricks | `read.ascii.vectorized.brick()`, `write.ascii.vectorized.brick()`, `writeRasterxGEOtop()`, `read.raster.from.url()` |
+| Prepare a simulation: keywords, meteo files, tables | `create.geotop.inpts.keyword()`, `replace.keyword()`, `create.geotop.meteo.files()`, `write.geotop.table()` |
+| Recovery (restart) files | `get.geotop.recovery.state()`, `set.geotop.recovery.state()`, `read.vectorized.geotop.recovery()`, `write.vectorized.geotop.recovery()`, `write_geotop_recovery_time()` |
 
+See the [reference manual](https://CRAN.R-project.org/package=geotopbricks) for all functions and arguments.
 
+## Getting started
 
-```{r}
+The example below reads parameters, meteorological forcings and an output soil-moisture profile from two GEOtop simulations published in [geotopbricks_doc](https://github.com/ecor/geotopbricks_doc). The working path `wpath` can be a local folder or a URL.
+
+```r
 library(geotopbricks)
 
-#Simulation working path
-
-
+## Simulation working path
 
 wpath <-  'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/panola13_run2xC_test3'
 ## wpath (RAW VERSION) of https://github.com/ecor/geotopbricks_doc/tree/master/simulations/panola13_run2xC_test3
@@ -56,12 +76,9 @@ alphaVG <-  get.geotop.inpts.keyword.value("AlphaVanGenuchten",
 
 nVG <-  get.geotop.inpts.keyword.value("NVanGenuchten",numeric=TRUE,wpath=wpath) 
 
-
 ##### end set van genuchten parameters to estimate water volume
 
-
 ##### set meteo data
-
 
 tz <- "Etc/GMT-1"  ## See help(timezones) In particular:
 ## Most platforms support time zones of the form Etc/GMT+n and Etc/GMT-n (possibly also without prefix Etc/), 
@@ -83,7 +100,6 @@ meteo <- get.geotop.inpts.keyword.value("MeteoFile",wpath=wpath,data.frame=TRUE,
 
 ## IMPORTING AN OUTPUT SOIL MOISTURE PROFILE: 
 
-
 wpath <-  'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/Muntatschini_pnt_1_225_B2_004'
 ## wpath (RAW VERSION) of https://github.com/ecor/geotopbricks_doc/tree/master/simulations/Muntatschini_pnt_1_225_B2_004
 ## Not run: 
@@ -96,13 +112,26 @@ SMCz  <- get.geotop.inpts.keyword.value("SoilLiqContentProfileFile",
                                         formatter="%04d",zlayer.formatter="z%04d")
 
 ## End(Not run)
-
-
-
 ```
 
-## Further Presentations
+## Related projects
 
-Repository containing source code / scripts of conference documentiation and presentations: https://github.com/ecor/geotopbricks_doc
+- [geotopbricks_doc](https://github.com/ecor/geotopbricks_doc): example simulations, scripts and conference material.
+- [geotopshinyapp](https://github.com/ecor/geotopshinyapp): a Shiny app built on geotopbricks to explore and compare GEOtop simulations (maps, weather forcings, control points, soil profiles, discharge with goodness-of-fit scores).
+- [GEOtop](http://www.geotop.org): the hydrological model.
 
-UseR 2019, July 10, Toulouse,France presentation's video: https://www.youtube.com/watch?v=sKMCyoOnpf8
+## Presentations
+
+- useR! 2019, Toulouse (France), 10 July 2019 — [video](https://www.youtube.com/watch?v=sKMCyoOnpf8)
+
+## Citation
+
+```r
+citation("geotopbricks")
+```
+
+GEOtop is described in Endrizzi et al. (2014), *GEOtop 2.0: simulating the combined energy and water balance at and below the land surface accounting for soil freezing, snow cover and terrain effects*, Geoscientific Model Development, 7, 2831–2857, https://doi.org/10.5194/gmd-7-2831-2014.
+
+## License
+
+GPL (>= 3). Author and maintainer: Emanuele Cordano ([ORCID 0000-0002-3508-5898](https://orcid.org/0000-0002-3508-5898)).
