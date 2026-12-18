@@ -31,161 +31,125 @@ brickFromOutputSoil3DTensor(
 rasterFromOutput2DMap(x, when, ...)
 }
 \arguments{
-\item{x}{string. GEOtop keyword reletated to the 3D or 2D variable to be imported in R.}
+\item{x}{string. GEOtop keyword of the output variable to import, as written in the \code{geotop.inpts} file (e.g. \code{"SoilLiqContentTensorFile"} or \code{"SnowDepthMapFile"}). Its value in \code{geotop.inpts} is the prefix (path) of the output map files. See Details for the supported keywords.}
 
-\item{when}{\code{\link{POSIXct-class}} for date and time on which the variable \code{x} is requested.}
+\item{when}{\code{\link{POSIXct-class}} date(s) and time(s) at which the variable \code{x} is requested. The map written at the output time step that contains \code{when} is returned.}
 
-\item{layers}{number of soil layer or geotop keyword for soil layer (e.g. \code{SoilLayerThicknesses} or \code{SoilFile}). Default is  \code{SoilLayerThicknesses}.}
+\item{layers}{number of soil layers, or GEOtop keyword from which it is read (e.g. \code{"SoilLayerThicknesses"} or \code{"SoilFile"}). Default is \code{"SoilLayerThicknesses"}. Not used for 2D maps.}
 
-\item{one.layer}{logical value. If \code{TRUE} a \code{\link[raster]{RasterLayer-class}} object is imported, otherwise a \code{\link[raster]{RasterBrick-class}}object is returened. Default for \code{brickFromOutputSoil3DTensor} is \code{FALSE}}
+\item{one.layer}{logical value. If \code{TRUE} a \code{\link[raster]{RasterLayer-class}} object (2D map) is returned, otherwise a \code{\link[raster]{RasterBrick-class}} object (one layer per soil layer). Default for \code{brickFromOutputSoil3DTensor} is \code{FALSE}; \code{rasterFromOutput2DMap} sets it to \code{TRUE}.}
 
-\item{suffix}{charachter string containing the decimal formatter used by GEOtop in the output file names. Default is \code{"L\%04dN\%04.asc"}. A simple user is recommended not to modify the value of this argument and use the default value.}
+\item{suffix}{character string with the decimal formatter used by GEOtop in the file names of 3D outputs (layer and time index). Default is \code{"L\%04dN\%04d.asc"}. It is recommended to keep the default value.}
 
-\item{time_formatter, suffix_one.layer}{charachter string  (\code{suffix_one.layer} is used for 2Dxy map) containing the decimal formatter used by GEOtop in the output file names to indicate time instant. Default is \code{"N\%04.asc"}. A simple user is recommended not to modify the value of this argument and use the default value.}
+\item{time_formatter, suffix_one.layer}{character strings with the decimal formatter of the time index in the output file names; \code{suffix_one.layer} is used for 2D maps. Defaults are \code{"N\%04d"} and \code{"N\%04d.asc"}. It is recommended to keep the default values.}
 
-\item{wpath, tz, use.read.raster.from.url}{see \code{\link{get.geotop.inpts.keyword.value}}}
+\item{wpath, tz, use.read.raster.from.url}{see \code{\link{get.geotop.inpts.keyword.value}}. \code{wpath} is the working directory (or URL) of the simulation.}
 
-\item{start_date_key, end_date_key}{initial and final detes and times of the GEOtop simulation or alternatively the respective keywords of \code{*.inpts} file (Default)}
+\item{start_date_key, end_date_key}{initial and final dates and times of the GEOtop simulation, or the respective keywords of the \code{*.inpts} file (default: \code{"InitDateDDMMYYYYhhmm"} and \code{"EndDateDDMMYYYYhhmm"}). They are used, together with \code{timestep}, to find the index of the output map at time \code{when}.}
 
-\item{timestep}{time step expressed in seconds every which the raster file has been created. It can be a string corresponding to the geotop keyword in the inpts file. Default value is \code{"OutputSoilMaps"}.}
+\item{timestep}{interval between two consecutive output maps. Either a number, in seconds, or (default) the GEOtop keyword of \code{geotop.inpts} that sets the output interval of the maps, whose value is in hours. Default is \code{"OutputSoilMaps"}; use the keyword of the group the variable belongs to, e.g. \code{"OutputSnowMaps"} for snow maps or \code{"OutputMeteoMaps"} for meteorological maps (see Details).}
 
-\item{crs, start.from.zero}{see \code{\link{brick.decimal.formatter}}. If \code{crs} is not \code{NULL} (Default) , \code{projfile} is ignored.}
+\item{crs, start.from.zero}{see \code{\link{brick.decimal.formatter}}. If \code{crs} is not \code{NULL} (default), \code{projfile} is ignored.}
 
-\item{projfile}{name of the \code{*.proj} file containing CRS information. See \code{\link{get.geotop.inpts.keyword.value}}. Default is \code{"geotop.proj"}. If is \code{NULL} or \code{NA} or this file does not exist, it is not searched and read.. In case \code{use.read.raster.from.url} is \code{TRUE} and no \code{NULL} or \code{NA} values are assinged, the \code{*.proj} file is searched.}
+\item{projfile}{name of the \code{*.proj} file with the CRS of the maps. See \code{\link{get.geotop.inpts.keyword.value}}. Default is \code{"geotop.proj"}. If it is \code{NULL} or \code{NA}, or the file does not exist, it is not read. If \code{use.read.raster.from.url} is \code{TRUE} and \code{projfile} is neither \code{NULL} nor \code{NA}, the \code{*.proj} file is searched at the URL.}
 
-\item{secondary.suffix}{String secondary suffix which can be added at the end of the Map file name (optional). Default is \code{NULL} and no secondary suffix is added.}
+\item{secondary.suffix}{optional string added at the end of the map file name, e.g. \code{"TOTAL"} or \code{"SNOW"} for the precipitation maps. Default is \code{NULL} (no secondary suffix).}
 
-\item{only.map.filename}{logical value. If it is \code{TRUE}, only map file names are returned and maps are not imported. Default is \code{FALSE}.}
+\item{only.map.filename}{logical value. If \code{TRUE}, only the map file names are returned and the maps are not imported. Default is \code{FALSE}.}
 
-\item{add_suffix_dir, ...}{additional arguments for \code{\link{get.geotop.inpts.keyword.value}} or \code{\link{brickFromOutputSoil3DTensor}}}
+\item{add_suffix_dir, ...}{additional arguments for \code{\link{get.geotop.inpts.keyword.value}} or \code{\link{brickFromOutputSoil3DTensor}}.}
 }
 \description{
-Extracts a brick or a raster layer from a output 3D Tensor or 2D map respectively
+Extracts a brick (3D soil variable) or a raster layer (2D map) from the output maps of a GEOtop simulation at a given date and time.
 }
 \details{
-These functions \code{brickFromOutputSoil3DTensor} and \code{rasterFromOutput2DMap} return 3D or 2D \code{\link[raster]{Raster-class}} objects respectively. \code{rasterFromOutput2DMap} is a wrapper function of \code{brickFromOutputSoil3DTensor} with the option \code{one.layer==TRUE}.
-The functionswork with the following output keywords: 
+\code{brickFromOutputSoil3DTensor} and \code{rasterFromOutput2DMap} return 3D or 2D \code{\link[raster]{Raster-class}} objects respectively. \code{rasterFromOutput2DMap} is a wrapper of \code{brickFromOutputSoil3DTensor} with \code{one.layer=TRUE}.
 
-\code{"SoilTempTensorFile"},
+The argument \code{x} is the name of a GEOtop output keyword. In \code{geotop.inpts} each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. \code{SoilLiqContentTensorFile = "output-tensors/thetaliq"}); a keyword that is not set in \code{geotop.inpts} means that the variable has not been written. The keywords that can be used as \code{x} are listed below, each with a short description. Maps are written every \code{Output*Maps} hours (\code{OutputSoilMaps}, \code{OutputSurfEBALMaps}, \code{OutputMeteoMaps}, \code{OutputVegetationMaps}, \code{OutputSnowMaps}, \code{OutputGlacierMaps}): for each keyword the interval keyword is given, to be passed as \code{timestep}.
 
-\code{"SoilAveragedTempTensorFile"},
+\strong{3D soil variables}, for \code{brickFromOutputSoil3DTensor} (one raster layer per soil layer):
+\describe{
+  \item{\code{"SoilTempTensorFile"}}{soil temperature of each layer [degC] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilAveragedTempTensorFile"}}{soil temperature of each layer [degC], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilLiqContentTensorFile"}}{volumetric liquid water content of each layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilAveragedLiqContentTensorFile"}}{volumetric liquid water content of each layer [-], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilIceContentTensorFile"}}{volumetric ice content of each layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilAveragedIceContentTensorFile"}}{volumetric ice content of each layer [-], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilLiqWaterPressTensorFile"}}{liquid water pressure head of each layer [mm] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilTotWaterPressTensorFile"}}{total water pressure head of each layer [mm] at the output time, computed from the total (liquid + ice) water content; it can be positive in frozen or saturated layers. Interval keyword: \code{OutputSoilMaps}.}
+}
 
-\code{"SoilLiqContentTensorFile"},
+If the keyword \code{SoilPlotDepths} is set in \code{geotop.inpts}, the 3D soil variables are written at those depths instead of at the soil layers, so the raster layers correspond to \code{SoilPlotDepths}.
 
-\code{"SoilAveragedLiqContentTensorFile"},
+\strong{2D maps}, for \code{rasterFromOutput2DMap}:
+\describe{
+  \item{\code{"FirstSoilLayerTempMapFile"}}{temperature of the first soil layer [degC] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"FirstSoilLayerAveragedTempMapFile"}}{temperature of the first soil layer [degC], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"FirstSoilLayerLiqContentMapFile"}}{liquid water content of the first soil layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"FirstSoilLayerIceContentMapFile"}}{ice content of the first soil layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"LandSurfaceWaterDepthMapFile"}}{depth of the water above the land surface [mm] (positive pressure head at the surface, measured vertically). Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"ChannelSurfaceWaterDepthMapFile"}}{water depth in the channel cells [mm]; no value outside the channel network. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"NetRadiationMapFile"}}{net radiation (net short-wave + net long-wave) [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"InLongwaveRadiationMapFile"}}{incoming long-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"NetLongwaveRadiationMapFile"}}{net long-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"NetShortwaveRadiationMapFile"}}{net short-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"InShortwaveRadiationMapFile"}}{incoming short-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"DirectInShortwaveRadiationMapFile"}}{direct (beam) component of the incoming short-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"ShadowFractionTimeMapFile"}}{fraction of the sunlit time steps of the output interval in which the cell is in shadow [-]; -1 when the sun never rose in the interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceHeatFluxMapFile"}}{ground (surface) heat flux [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceSensibleHeatFluxMapFile"}}{sensible heat flux [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceLatentHeatFluxMapFile"}}{latent heat flux [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceTempMapFile"}}{surface temperature [degC], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"PrecipitationMapFile"}}{precipitation [mm] of the last model time step before the output time; two files are written, total precipitation (\code{secondary.suffix="TOTAL"}) and snowfall (\code{secondary.suffix="SNOW"}). Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"CanopyInterceptedWaterMapFile"}}{water stored on the canopy [mm]; two files are written, liquid water (\code{secondary.suffix="water"}) and snow (\code{secondary.suffix="snow"}). Interval keyword: \code{OutputVegetationMaps}.}
+  \item{\code{"SnowDepthMapFile"}}{snow depth [mm] at the output time. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"GlacierDepthMapFile"}}{glacier depth [mm] at the output time. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"SnowMeltedMapFile"}}{snow melt [mm] cumulated over the output interval. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"SnowSublMapFile"}}{snow sublimation [mm] cumulated over the output interval. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"GlacierMeltedMapFile"}}{glacier melt [mm] cumulated over the output interval. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"GlacierSublimatedMapFile"}}{glacier sublimation [mm] cumulated over the output interval. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"AirTempMapFile"}}{air temperature [degC], averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"WindSpeedMapFile"}}{wind speed [m s-1], averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"WindDirMapFile"}}{wind direction [deg], averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"RelHumMapFile"}}{relative humidity, averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"SWEMapFile"}}{snow water equivalent [mm] at the output time (a snow density map is written with the suffix \code{"DENSITY"}). Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"GlacierWaterEqMapFile"}}{glacier water equivalent [mm] at the output time. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"SnowDurationMapFile"}}{time with snow cover during the output interval [days]. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"ThawedSoilDepthMapFile"}}{thawed soil (active layer) depth [mm], found scanning the soil column from the bottom upwards; it equals the whole soil depth when the deepest layer is not frozen. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"ThawedSoilDepthFromAboveMapFile"}}{depth of the frozen soil near the surface [mm], found scanning the soil column from the surface downwards; 0 when the first layer is not frozen. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"WaterTableDepthMapFile"}}{water table depth [mm] (depth where the total pressure head is 0), found scanning upwards from the bottom of the thawed soil. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"WaterTableDepthFromAboveMapFile"}}{depth of the first water table from the surface [mm] (e.g. a perched water table), found scanning downwards from the third soil layer (the first one if there are 3 layers or fewer). Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"NetPrecipitationMapFile"}}{net precipitation reaching the soil surface [mm], cumulated over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"EvapotranspirationFromSoilMapFile"}}{evapotranspiration from the soil (sum over the soil layers) [mm], cumulated over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+}
 
-\code{"SoilIceContentTensorFile"},
-
-\code{"SoilAveragedIceContentTensorFile"},
-
-\code{"SoilLiqWaterPressTensorFile"},
-
-\code{"SoilTotWaterPressTensorFile"}     for \code{\link{brickFromOutputSoil3DTensor}};
-
-
-\code{"FirstSoilLayerTempMapFile"}, 
-  
-\code{"FirstSoilLayerAveragedTempMapFile"},
- 
-\code{"FirstSoilLayerLiqContentMapFile"},
-
-\code{"FirstSoilLayerIceContentMapFile"}, 
- 
-\code{"LandSurfaceWaterDepthMapFile"}, 
-     
-\code{"ChannelSurfaceWaterDepthMapFile"},
-   
-\code{"NetRadiationMapFile"}, 
-              
-\code{"InLongwaveRadiationMapFile"}, 
-      
-\code{"NetLongwaveRadiationMapFile"},
-       
-\code{"NetShortwaveRadiationMapFile"},
-      
-\code{"InShortwaveRadiationMapFile"}, 
-      
-\code{"DirectInShortwaveRadiationMapFile"},
-
-
-\code{"ShadowFractionTimeMapFile"},
-
-\code{"SurfaceHeatFluxMapFile"},  
-          
-\code{"SurfaceSensibleHeatFluxMapFile"},
-
-\code{"SurfaceLatentHeatFluxMapFile"}, 
-    
-\code{"SurfaceTempMapFile"},    
-     
-\code{"PrecipitationMapFile"},  
-            
-\code{"CanopyInterceptedWaterMapFile"},
-     
-\code{"SnowDepthMapFile"},   
-              
-\code{"GlacierDepthMapFile"}, 
-              
-\code{"SnowMeltedMapFile"}, 
-             
-\code{"SnowSublMapFile"}, 
-                  
-\code{"GlacierMeltedMapFile"}, 
-            
-\code{"GlacierSublimatedMapFile"},  
-        
-\code{"AirTempMapFile"},        
-            
-\code{"WindSpeedMapFile"}, 
-
-\code{"WindDirMapFile"}, 
-                  
-\code{"RelHumMapFiladd_suffix_dir=NULLe"}, 
-   
-\code{"SWEMapFile"},    
-   
-\code{"GlacierWaterEqMapFile"}  
-
-\code{"SnowDurationMapFile"},
-              
-\code{"ThawedSoilDepthMapFile"},
-            
-\code{"ThawedSoilDepthFromAboveMapFile"}, 
-  
-\code{"WaterTableDepthMapFile"}, 
-
-\code{"WaterTableDepthFromAboveMapFile"},  
-
-\code{"NetPrecipitationMapFile"},
-
-\code{"EvapotranspirationFromSoilMapFile"} for \code{\link{rasterFromOutput2DMap}}.
+The descriptions refer to GEOtop 3.0 (\url{https://github.com/geotopmodel/geotop}, branch \code{v3.0}, files \code{src/geotop/keywords.h}, \code{src/geotop/output.cc} and \code{src/geotop/tables.cc}); other GEOtop versions may use different keyword names (e.g. \code{ThawedDepthMapFile} or \code{IceLiqContentTensorFile} in the GEOtop user manual, \url{https://geotopmodel.github.io/geotop/materials/geotop_manuale.pdf}).
 }
 \examples{
 
 library(geotopbricks)
-\dontrun{
-# The data containing in the link are only for educational use
-wpath <- 'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/idroclim_test1'
-## URL path (RAW VERSION) of 
-## https://github.com/ecor/geotopbricks_doc/tree/master/simulations/idroclim_test1
-x <- "SoilLiqContentTensorFile"
-tz <-  "Etc/GMT-1"
-when <- as.POSIXct("2002-03-22",tz=tz)
+\donttest{
+# Example data (for educational use only) are read from the web:
+# the example runs only if an internet connection is available.
+if (requireNamespace("curl", quietly = TRUE) && curl::has_internet()) {
+  wpath <- 'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/idroclim_test1'
+  ## URL path (RAW VERSION) of 
+  ## https://github.com/ecor/geotopbricks_doc/tree/master/simulations/idroclim_test1
+  x <- "SoilLiqContentTensorFile"
+  tz <-  "Etc/GMT-1"
+  when <- as.POSIXct("2002-03-22",tz=tz)
 
-# Not Run because it elapses too long time!!! 
-# Please Uncomment the following lines to run by yourself!!!
- b <- brickFromOutputSoil3DTensor(x,when=when,wpath=wpath,tz=tz,use.read.raster.from.url=TRUE)
+  # a 3D soil variable (one raster layer per soil layer)
+  b <- brickFromOutputSoil3DTensor(x,when=when,wpath=wpath,tz=tz,use.read.raster.from.url=TRUE)
 
-# a 2D map: 
-x_e <- "SnowDepthMapFile"
-# Not Run: uncomment the following line
-
-m <- rasterFromOutput2DMap(x_e,when=when,wpath=wpath,timestep="OutputSnowMaps",
-                            tz=tz,use.read.raster.from.url=TRUE)
-## NOTE: set use.read.raster.from.url=FALSE (default) 
-# if the "wpath" directorty is in the local file system.
-# Not Run: uncomment the following line
-plot(m)
+  # a 2D map
+  x_e <- "SnowDepthMapFile"
+  m <- rasterFromOutput2DMap(x_e,when=when,wpath=wpath,timestep="OutputSnowMaps",
+                             tz=tz,use.read.raster.from.url=TRUE)
+  ## NOTE: set use.read.raster.from.url=FALSE (default) 
+  # if the "wpath" directory is in the local file system.
+  plot(m)
+}
 }
 }
 \seealso{
