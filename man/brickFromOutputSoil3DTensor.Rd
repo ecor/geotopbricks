@@ -128,29 +128,28 @@ The descriptions refer to GEOtop 3.0 (\url{https://github.com/geotopmodel/geotop
 \examples{
 
 library(geotopbricks)
-\dontrun{
-# The data containing in the link are only for educational use
-wpath <- 'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/idroclim_test1'
-## URL path (RAW VERSION) of 
-## https://github.com/ecor/geotopbricks_doc/tree/master/simulations/idroclim_test1
-x <- "SoilLiqContentTensorFile"
-tz <-  "Etc/GMT-1"
-when <- as.POSIXct("2002-03-22",tz=tz)
+\donttest{
+# Example data (for educational use only) are read from the web:
+# the example runs only if an internet connection is available.
+if (requireNamespace("curl", quietly = TRUE) && curl::has_internet()) {
+  wpath <- 'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/idroclim_test1'
+  ## URL path (RAW VERSION) of 
+  ## https://github.com/ecor/geotopbricks_doc/tree/master/simulations/idroclim_test1
+  x <- "SoilLiqContentTensorFile"
+  tz <-  "Etc/GMT-1"
+  when <- as.POSIXct("2002-03-22",tz=tz)
 
-# Not Run because it elapses too long time!!! 
-# Please Uncomment the following lines to run by yourself!!!
- b <- brickFromOutputSoil3DTensor(x,when=when,wpath=wpath,tz=tz,use.read.raster.from.url=TRUE)
+  # a 3D soil variable (one raster layer per soil layer)
+  b <- brickFromOutputSoil3DTensor(x,when=when,wpath=wpath,tz=tz,use.read.raster.from.url=TRUE)
 
-# a 2D map: 
-x_e <- "SnowDepthMapFile"
-# Not Run: uncomment the following line
-
-m <- rasterFromOutput2DMap(x_e,when=when,wpath=wpath,timestep="OutputSnowMaps",
-                            tz=tz,use.read.raster.from.url=TRUE)
-## NOTE: set use.read.raster.from.url=FALSE (default) 
-# if the "wpath" directorty is in the local file system.
-# Not Run: uncomment the following line
-plot(m)
+  # a 2D map
+  x_e <- "SnowDepthMapFile"
+  m <- rasterFromOutput2DMap(x_e,when=when,wpath=wpath,timestep="OutputSnowMaps",
+                             tz=tz,use.read.raster.from.url=TRUE)
+  ## NOTE: set use.read.raster.from.url=FALSE (default) 
+  # if the "wpath" directory is in the local file system.
+  plot(m)
+}
 }
 }
 \seealso{

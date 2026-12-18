@@ -20,6 +20,7 @@ Depends:
 Imports:
     terra,lubridate
 Suggests:
-    soilwater
+    soilwater,
+    curl
 URL: https://github.com/ecor/geotopbricks
 RoxygenNote: 7.3.2
