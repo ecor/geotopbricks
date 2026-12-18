@@ -3,10 +3,12 @@
 <url><loc>/LICENSE-text.html</loc></url>
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
+<url><loc>/reference/Create-a-GEOtop-Recovery-File..html</loc></url>
 <url><loc>/reference/GeotopRasterBrick-class.html</loc></url>
 <url><loc>/reference/KML-methods.html</loc></url>
 <url><loc>/reference/Ops-methods.html</loc></url>
 <url><loc>/reference/argsParser.html</loc></url>
+<url><loc>/reference/backup_geotop_recovery.html</loc></url>
 <url><loc>/reference/bondone.html</loc></url>
 <url><loc>/reference/brick-methods.html</loc></url>
 <url><loc>/reference/brick.decimal.formatter.html</loc></url>
@@ -18,6 +20,7 @@
 <url><loc>/reference/get.geotop.inpts.keyword.value.html</loc></url>
 <url><loc>/reference/get.geotop.points.html</loc></url>
 <url><loc>/reference/get.geotop.recovery.state.html</loc></url>
+<url><loc>/reference/get.geotop.recovery.time.html</loc></url>
 <url><loc>/reference/getProjection.html</loc></url>
 <url><loc>/reference/getvalues.brick.at.depth.html</loc></url>
 <url><loc>/reference/index.html</loc></url>

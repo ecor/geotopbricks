@@ -33,7 +33,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">geotopbricks</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.9.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.9.6</span>
       </span>
     </div>
 
@@ -62,114 +62,182 @@
 
       </header><div class="row">
   <div class="contents col-md-9">
-
-
 <div class="section level1">
 <div class="page-header"><h1 id="geotopbricks">geotopbricks<a class="anchor" aria-label="anchor" href="#geotopbricks"></a>
 </h1></div>
-<p>R plug-in Development of CRAN R package geotopbricks (<a href="http://cran.r-project.org/web/packages/geotopbricks" class="external-link uri">http://cran.r-project.org/web/packages/geotopbricks</a>)</p>
-<p>To install this package on R fram R console:</p>
-<p>```{r}</p>
-<blockquote>
-<p>library(devtools)</p>
-</blockquote>
-<blockquote>
-<p>library(remotes)</p>
-</blockquote>
-<blockquote>
-<p>install_github(“ecor/geotopbricks”)</p>
-</blockquote>
-<pre><code>&lt;img src="inst/sticker/sticker_geotopbricks_v1.png"  width="400"/&gt;
-&lt;img src="inst/sticker/sticker_geotopbricks_v2_.png"  width="400"/&gt;
-
-&lt;!--![image](inst/sticker/sticker_geotopbricks_v2_.png)
-![image](inst/sticker/sticker_geotopbricks_v1.png) --&gt;
-
-
-
-## Getting Started
-
-Try to run the following lines of code. More material also on https://github.com/ecor/geotopbricks_doc  .
-
-
-
-
-```{r}
-library(geotopbricks)
-
-#Simulation working path
-
-
-
-wpath &lt;-  'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/panola13_run2xC_test3'
-## wpath (RAW VERSION) of https://github.com/ecor/geotopbricks_doc/tree/master/simulations/panola13_run2xC_test3
-prefix &lt;- get.geotop.inpts.keyword.value("SoilLiqWaterPressTensorFile",wpath=wpath)
-
-slope &lt;- get.geotop.inpts.keyword.value("SlopeMapFile",raster=TRUE,wpath=wpath)
-bedrock_depth &lt;- get.geotop.inpts.keyword.value("BedrockDepthMapFile",raster=TRUE,wpath=wpath)
-
-layers &lt;- get.geotop.inpts.keyword.value("SoilLayerThicknesses",numeric=TRUE,wpath=wpath)
-names(layers) &lt;- paste("L",1:length(layers),sep="")
-
-##### set van genuchten parameters to estimate water volume
-theta_sat &lt;- get.geotop.inpts.keyword.value("ThetaSat",numeric=TRUE,wpath=wpath)
-theta_res &lt;- get.geotop.inpts.keyword.value("ThetaRes",numeric=TRUE,wpath=wpath)
-alphaVG &lt;-  get.geotop.inpts.keyword.value("AlphaVanGenuchten",
-                                           numeric=TRUE,wpath=wpath) # expressed in mm^-1
-
-nVG &lt;-  get.geotop.inpts.keyword.value("NVanGenuchten",numeric=TRUE,wpath=wpath)
-
-
-##### end set van genuchten parameters to estimate water volume
-
-
-##### set meteo data
-
-
-tz &lt;- "Etc/GMT-1"  ## See help(timezones) In particular:
-## Most platforms support time zones of the form Etc/GMT+n and Etc/GMT-n (possibly also without prefix Etc/),
-## which assume a fixed offset from UTC (hence no DST). Contrary to some expectations
-## (but consistent with names such as PST8PDT), negative offsets are times ahead of (east of) UTC,
-## positive offsets are times behind (west of) UTC.
-start &lt;-  get.geotop.inpts.keyword.value("InitDateDDMMYYYYhhmm",date=TRUE,wpath=wpath,tz=tz)
-end &lt;- get.geotop.inpts.keyword.value("EndDateDDMMYYYYhhmm",date=TRUE,wpath=wpath,tz=tz)
-
-nmeteo &lt;- get.geotop.inpts.keyword.value("NumberOfMeteoStations",numeric=TRUE,wpath=wpath)
-level &lt;- 1:nmeteo
-
-## set meteo data
-
-meteo &lt;- get.geotop.inpts.keyword.value("MeteoFile",wpath=wpath,data.frame=TRUE,
-                                        level=level,start_date=start,end_date=end,tz=tz)
-
-##### end set meteo data
-
-## IMPORTING AN OUTPUT SOIL MOISTURE PROFILE:
-
-
-wpath &lt;-  'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/Muntatschini_pnt_1_225_B2_004'
-## wpath (RAW VERSION) of https://github.com/ecor/geotopbricks_doc/tree/master/simulations/Muntatschini_pnt_1_225_B2_004
-## Not run:
-SMC  &lt;- get.geotop.inpts.keyword.value("SoilLiqContentProfileFile",
-                                       wpath=wpath,data.frame=TRUE,date_field="Date12.DDMMYYYYhhmm.",
-                                       formatter="%04d")
-
-SMCz  &lt;- get.geotop.inpts.keyword.value("SoilLiqContentProfileFile",
-                                        wpath=wpath,data.frame=TRUE,date_field="Date12.DDMMYYYYhhmm.",
-                                        formatter="%04d",zlayer.formatter="z%04d")
-
-## End(Not run)
-
-
-</code></pre>
+<p><a href="https://CRAN.R-project.org/package=geotopbricks" class="external-link"><img src="https://www.r-pkg.org/badges/version/geotopbricks" alt="CRAN status"></a> <a href="https://ecor.r-universe.dev/geotopbricks" class="external-link"><img src="https://ecor.r-universe.dev/badges/geotopbricks" alt="r-universe"></a> <a href="https://zenodo.org/badge/latestdoi/16135363" class="external-link"><img src="https://zenodo.org/badge/16135363.svg" alt="DOI"></a></p>
+<p align="center">
+<img src="inst/sticker/sticker_geotopbricks_v1.png" alt="geotopbricks logo" height="220">    <img src="inst/sticker/sticker_geotopbricks_v2_.png" alt="geotopbricks logo" height="220"></p>
+<p><strong>geotopbricks</strong> is an R plug-in for the distributed hydrological model <strong><a href="http://www.geotop.org" class="external-link">GEOtop</a></strong> (versions 2.x and 3.x). It reads the keywords of a simulation’s <code>geotop.inpts</code> file and imports GEOtop input and output files into R as raster maps, 3D soil “bricks”, time series (<code>zoo</code>) and spatial points (<code>sf</code>), so that a GEOtop simulation can be set up, inspected and analysed entirely from R.</p>
+<p>The package is on <a href="https://CRAN.R-project.org/package=geotopbricks" class="external-link">CRAN</a> and listed in the CRAN Task View <a href="https://CRAN.R-project.org/view=Hydrology" class="external-link">Hydrology</a>. This repository hosts its development version.</p>
 <div class="section level2">
-<h2 id="further-presentations">Further Presentations<a class="anchor" aria-label="anchor" href="#further-presentations"></a>
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Repository containing source code / scripts of conference documentiation and presentations: <a href="https://github.com/ecor/geotopbricks_doc" class="external-link uri">https://github.com/ecor/geotopbricks_doc</a></p>
-<p>UseR 2019, July 10, Toulouse,France presentation’s video: <a href="https://www.youtube.com/watch?v=sKMCyoOnpf8" class="external-link uri">https://www.youtube.com/watch?v=sKMCyoOnpf8</a></p>
+<p>Stable version from CRAN:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"geotopbricks"</span><span class="op">)</span></span></code></pre></div>
+<p>Development version from <a href="https://ecor.r-universe.dev/geotopbricks" class="external-link">r-universe</a> (binaries, no build tools needed):</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"geotopbricks"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://ecor.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>or from GitHub:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"ecor/geotopbricks"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="main-functions">Main functions<a class="anchor" aria-label="anchor" href="#main-functions"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Task</th>
+<th>Functions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Read keywords of <code>geotop.inpts</code> (numbers, dates, file names, maps, tables, time series)</td>
+<td>
+<code><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value()</a></code>, <code><a href="reference/declared.geotop.inpts.keywords.html">declared.geotop.inpts.keywords()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>Import soil 3D outputs (tensors) and 2D output maps</td>
+<td>
+<code><a href="reference/brickFromOutputSoil3DTensor.html">brickFromOutputSoil3DTensor()</a></code>, <code><a href="reference/brickFromOutputSoil3DTensor.html">rasterFromOutput2DMap()</a></code>, <code><a href="reference/pointer.to.maps.xyz.time.html">pointer.to.maps.xy.time()</a></code>, <code><a href="reference/pointer.to.maps.xyz.time.html">pointer.to.maps.xyz.time()</a></code>
+</td>
+</tr>
+<tr class="odd">
+<td>Work with soil bricks at depth</td>
+<td>
+<code><a href="reference/getvalues.brick.at.depth.html">getvalues.brick.at.depth()</a></code>, <code><a href="reference/vertical.aggregate.brick.within.depth.html">vertical.aggregate.brick.within.depth()</a></code>, class <code>GeotopRasterBrick</code> with <code><a href="reference/brick-methods.html">brick()</a></code>, <code><a href="reference/plot-methods.html">plot()</a></code>, <code><a href="reference/KML-methods.html">KML()</a></code> and arithmetic methods</td>
+</tr>
+<tr class="even">
+<td>Meteorological stations and control points as <code>sf</code> objects</td>
+<td><code><a href="reference/get.geotop.points.html">get.geotop.points()</a></code></td>
+</tr>
+<tr class="odd">
+<td>Read / write ASCII grids and vectorized bricks</td>
+<td>
+<code><a href="reference/read.ascii.vectorized.brick.html">read.ascii.vectorized.brick()</a></code>, <code><a href="reference/write.ascii.vectorized.brick.html">write.ascii.vectorized.brick()</a></code>, <code><a href="reference/writeRasterxGEOtop.html">writeRasterxGEOtop()</a></code>, <code><a href="reference/read.raster.from.url.html">read.raster.from.url()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>Prepare a simulation: keywords, meteo files, tables</td>
+<td>
+<code><a href="reference/create.geotop.inpts.keyword.html">create.geotop.inpts.keyword()</a></code>, <code><a href="reference/replace.keyword.html">replace.keyword()</a></code>, <code><a href="reference/create.geotop.meteo.files.html">create.geotop.meteo.files()</a></code>, <code><a href="reference/write.geotop.table.html">write.geotop.table()</a></code>
+</td>
+</tr>
+<tr class="odd">
+<td>Recovery (restart) files</td>
+<td>
+<code><a href="reference/get.geotop.recovery.state.html">get.geotop.recovery.state()</a></code>, <code><a href="reference/set.geotop.recovery.state.html">set.geotop.recovery.state()</a></code>, <code><a href="reference/read.vectorized.geotop.recovery.html">read.vectorized.geotop.recovery()</a></code>, <code><a href="reference/write.vectorized.geotop.recovery.html">write.vectorized.geotop.recovery()</a></code>, <code><a href="reference/Create-a-GEOtop-Recovery-File..html">write_geotop_recovery_time()</a></code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://CRAN.R-project.org/package=geotopbricks" class="external-link">reference manual</a> for all functions and arguments.</p>
+<p>The GEOtop output keywords accepted by <code><a href="reference/brickFromOutputSoil3DTensor.html">brickFromOutputSoil3DTensor()</a></code> and <code><a href="reference/brickFromOutputSoil3DTensor.html">rasterFromOutput2DMap()</a></code> (3D soil variables and 2D maps of surface water, radiation, energy balance, meteorology, snow and glaciers), with the keyword that sets their output interval, are listed in <code><a href="reference/brickFromOutputSoil3DTensor.html">?brickFromOutputSoil3DTensor</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
+</h2>
+<p>The example below reads parameters, meteorological forcings and an output soil-moisture profile from two GEOtop simulations published in <a href="https://github.com/ecor/geotopbricks_doc" class="external-link">geotopbricks_doc</a>. The working path <code>wpath</code> can be a local folder or a URL.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ecor/geotopbricks" class="external-link">geotopbricks</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Simulation working path</span></span>
+<span></span>
+<span><span class="va">wpath</span> <span class="op">&lt;-</span>  <span class="st">'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/panola13_run2xC_test3'</span></span>
+<span><span class="co">## wpath (RAW VERSION) of https://github.com/ecor/geotopbricks_doc/tree/master/simulations/panola13_run2xC_test3</span></span>
+<span><span class="va">prefix</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"SoilLiqWaterPressTensorFile"</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">slope</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"SlopeMapFile"</span>,raster<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span> </span>
+<span><span class="va">bedrock_depth</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"BedrockDepthMapFile"</span>,raster<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="va">layers</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"SoilLayerThicknesses"</span>,numeric<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">layers</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"L"</span>,<span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">layers</span><span class="op">)</span>,sep<span class="op">=</span><span class="st">""</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">##### set van genuchten parameters to estimate water volume </span></span>
+<span><span class="va">theta_sat</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"ThetaSat"</span>,numeric<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span></span>
+<span><span class="va">theta_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"ThetaRes"</span>,numeric<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span></span>
+<span><span class="va">alphaVG</span> <span class="op">&lt;-</span>  <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"AlphaVanGenuchten"</span>,</span>
+<span>                                           numeric<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span> <span class="co"># expressed in mm^-1</span></span>
+<span></span>
+<span><span class="va">nVG</span> <span class="op">&lt;-</span>  <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"NVanGenuchten"</span>,numeric<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="co">##### end set van genuchten parameters to estimate water volume</span></span>
+<span></span>
+<span><span class="co">##### set meteo data</span></span>
+<span></span>
+<span><span class="va">tz</span> <span class="op">&lt;-</span> <span class="st">"Etc/GMT-1"</span>  <span class="co">## See help(timezones) In particular:</span></span>
+<span><span class="co">## Most platforms support time zones of the form Etc/GMT+n and Etc/GMT-n (possibly also without prefix Etc/), </span></span>
+<span><span class="co">## which assume a fixed offset from UTC (hence no DST). Contrary to some expectations </span></span>
+<span><span class="co">## (but consistent with names such as PST8PDT), negative offsets are times ahead of (east of) UTC, </span></span>
+<span><span class="co">## positive offsets are times behind (west of) UTC.</span></span>
+<span><span class="va">start</span> <span class="op">&lt;-</span>  <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"InitDateDDMMYYYYhhmm"</span>,date<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span>,tz<span class="op">=</span><span class="va">tz</span><span class="op">)</span> </span>
+<span><span class="va">end</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"EndDateDDMMYYYYhhmm"</span>,date<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span>,tz<span class="op">=</span><span class="va">tz</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="va">nmeteo</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"NumberOfMeteoStations"</span>,numeric<span class="op">=</span><span class="cn">TRUE</span>,wpath<span class="op">=</span><span class="va">wpath</span><span class="op">)</span></span>
+<span><span class="va">level</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="va">nmeteo</span></span>
+<span></span>
+<span><span class="co">## set meteo data</span></span>
+<span></span>
+<span><span class="va">meteo</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"MeteoFile"</span>,wpath<span class="op">=</span><span class="va">wpath</span>,data.frame<span class="op">=</span><span class="cn">TRUE</span>,</span>
+<span>                                        level<span class="op">=</span><span class="va">level</span>,start_date<span class="op">=</span><span class="va">start</span>,end_date<span class="op">=</span><span class="va">end</span>,tz<span class="op">=</span><span class="va">tz</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">##### end set meteo data</span></span>
+<span></span>
+<span><span class="co">## IMPORTING AN OUTPUT SOIL MOISTURE PROFILE: </span></span>
+<span></span>
+<span><span class="va">wpath</span> <span class="op">&lt;-</span>  <span class="st">'https://raw.githubusercontent.com/ecor/geotopbricks_doc/master/simulations/Muntatschini_pnt_1_225_B2_004'</span></span>
+<span><span class="co">## wpath (RAW VERSION) of https://github.com/ecor/geotopbricks_doc/tree/master/simulations/Muntatschini_pnt_1_225_B2_004</span></span>
+<span><span class="co">## Not run: </span></span>
+<span><span class="va">SMC</span>  <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"SoilLiqContentProfileFile"</span>,</span>
+<span>                                       wpath<span class="op">=</span><span class="va">wpath</span>,data.frame<span class="op">=</span><span class="cn">TRUE</span>,date_field<span class="op">=</span><span class="st">"Date12.DDMMYYYYhhmm."</span>,</span>
+<span>                                       formatter<span class="op">=</span><span class="st">"%04d"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">SMCz</span>  <span class="op">&lt;-</span> <span class="fu"><a href="reference/get.geotop.inpts.keyword.value.html">get.geotop.inpts.keyword.value</a></span><span class="op">(</span><span class="st">"SoilLiqContentProfileFile"</span>,</span>
+<span>                                        wpath<span class="op">=</span><span class="va">wpath</span>,data.frame<span class="op">=</span><span class="cn">TRUE</span>,date_field<span class="op">=</span><span class="st">"Date12.DDMMYYYYhhmm."</span>,</span>
+<span>                                        formatter<span class="op">=</span><span class="st">"%04d"</span>,zlayer.formatter<span class="op">=</span><span class="st">"z%04d"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## End(Not run)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="related-projects">Related projects<a class="anchor" aria-label="anchor" href="#related-projects"></a>
+</h2>
+<ul>
+<li>
+<a href="https://github.com/ecor/geotopbricks_doc" class="external-link">geotopbricks_doc</a>: example simulations, scripts and conference material.</li>
+<li>
+<a href="https://github.com/ecor/geotopshinyapp" class="external-link">geotopshinyapp</a>: a Shiny app built on geotopbricks to explore and compare GEOtop simulations (maps, weather forcings, control points, soil profiles, discharge with goodness-of-fit scores).</li>
+<li>
+<a href="http://www.geotop.org" class="external-link">GEOtop</a>: the hydrological model.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="presentations">Presentations<a class="anchor" aria-label="anchor" href="#presentations"></a>
+</h2>
+<ul>
+<li>useR! 2019, Toulouse (France), 10 July 2019 — <a href="https://www.youtube.com/watch?v=sKMCyoOnpf8" class="external-link">video</a>
+</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
+</h2>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"geotopbricks"</span><span class="op">)</span></span></code></pre></div>
+<p>GEOtop is described in Endrizzi et al. (2014), <em>GEOtop 2.0: simulating the combined energy and water balance at and below the land surface accounting for soil freezing, snow cover and terrain effects</em>, Geoscientific Model Development, 7, 2831–2857, <a href="https://doi.org/10.5194/gmd-7-2831-2014" class="external-link uri">https://doi.org/10.5194/gmd-7-2831-2014</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
+</h2>
+<p>GPL (&gt;= 3). Author and maintainer: Emanuele Cordano (<a href="https://orcid.org/0000-0002-3508-5898" class="external-link">ORCID 0000-0002-3508-5898</a>).</p>
 </div>
 </div>
-
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -203,12 +271,7 @@ SMCz  &lt;- get.geotop.inpts.keyword.value("SoilLiqContentProfileFile",
 </ul>
 </div>
 
-<div class="dev-status">
-<h2 data-toc-skip>Dev status</h2>
-<ul class="list-unstyled">
-<li><a href="https://zenodo.org/badge/latestdoi/16135363" class="external-link"><img src="https://zenodo.org/badge/16135363.svg" alt="DOI"></a></li>
-</ul>
-</div>
+
 
   </div>
 </div>
