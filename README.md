@@ -49,6 +49,8 @@ remotes::install_github("ecor/geotopbricks")
 
 See the [reference manual](https://CRAN.R-project.org/package=geotopbricks) for all functions and arguments.
 
+The GEOtop output keywords accepted by `brickFromOutputSoil3DTensor()` and `rasterFromOutput2DMap()` (3D soil variables and 2D maps of surface water, radiation, energy balance, meteorology, snow and glaciers), with the keyword that sets their output interval, are listed in `?brickFromOutputSoil3DTensor`.
+
 ## Getting started
 
 The example below reads parameters, meteorological forcings and an output soil-moisture profile from two GEOtop simulations published in [geotopbricks_doc](https://github.com/ecor/geotopbricks_doc). The working path `wpath` can be a local folder or a URL.
