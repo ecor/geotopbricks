@@ -40,7 +40,7 @@ remotes::install_github("ecor/geotopbricks")
 | Task | Functions |
 |---|---|
 | Read keywords of `geotop.inpts` (numbers, dates, file names, maps, tables, time series) | `get.geotop.inpts.keyword.value()`, `declared.geotop.inpts.keywords()` |
-| Import soil 3D outputs (tensors) and 2D output maps | `brickFromOutputSoil3DTensor()`, `rasterFromOutput2DMap()`, `pointer.to.maps.xy.time()`, `pointer.to.maps.xyz.time()` |
+| Import soil 3D outputs (tensors) and 2D output maps | `brickFromOutputSoil3DTensor()`, `rasterFromOutput2DMap()`, `geotop_output_mapfile_timestep_keyword()`, `pointer.to.maps.xy.time()`, `pointer.to.maps.xyz.time()` |
 | Work with soil bricks at depth | `getvalues.brick.at.depth()`, `vertical.aggregate.brick.within.depth()`, class `GeotopRasterBrick` with `brick()`, `plot()`, `KML()` and arithmetic methods |
 | Meteorological stations and control points as `sf` objects | `get.geotop.points()` |
 | Read / write ASCII grids and vectorized bricks | `read.ascii.vectorized.brick()`, `write.ascii.vectorized.brick()`, `writeRasterxGEOtop()`, `read.raster.from.url()` |

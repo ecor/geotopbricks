@@ -17,7 +17,7 @@ brickFromOutputSoil3DTensor(
   tz = "A",
   start_date_key = "InitDateDDMMYYYYhhmm",
   end_date_key = "EndDateDDMMYYYYhhmm",
-  timestep = "OutputSoilMaps",
+  timestep = geotop_output_mapfile_timestep_keyword(x),
   use.read.raster.from.url = FALSE,
   crs = NULL,
   projfile = "geotop.proj",
@@ -47,7 +47,7 @@ rasterFromOutput2DMap(x, when, ...)
 
 \item{start_date_key, end_date_key}{initial and final dates and times of the GEOtop simulation, or the respective keywords of the \code{*.inpts} file (default: \code{"InitDateDDMMYYYYhhmm"} and \code{"EndDateDDMMYYYYhhmm"}). They are used, together with \code{timestep}, to find the index of the output map at time \code{when}.}
 
-\item{timestep}{interval between two consecutive output maps. Either a number, in seconds, or (default) the GEOtop keyword of \code{geotop.inpts} that sets the output interval of the maps, whose value is in hours. Default is \code{"OutputSoilMaps"}; use the keyword of the group the variable belongs to, e.g. \code{"OutputSnowMaps"} for snow maps or \code{"OutputMeteoMaps"} for meteorological maps (see Details).}
+\item{timestep}{interval between two consecutive output maps. Either a number, in seconds, or the GEOtop keyword of \code{geotop.inpts} that sets the output interval of the maps, whose value is in hours (\code{"OutputSoilMaps"}, \code{"OutputSurfEBALMaps"}, \code{"OutputMeteoMaps"}, \code{"OutputVegetationMaps"}, \code{"OutputSnowMaps"} or \code{"OutputGlacierMaps"}). By default it is the interval keyword of \code{x}, given by \code{\link{geotop_output_mapfile_timestep_keyword}} (\code{"OutputSoilMaps"} for keywords that are not in its table).}
 
 \item{crs, start.from.zero}{see \code{\link{brick.decimal.formatter}}. If \code{crs} is not \code{NULL} (default), \code{projfile} is ignored.}
 
@@ -65,7 +65,7 @@ Extracts a brick (3D soil variable) or a raster layer (2D map) from the output m
 \details{
 \code{brickFromOutputSoil3DTensor} and \code{rasterFromOutput2DMap} return 3D or 2D \code{\link[raster]{Raster-class}} objects respectively. \code{rasterFromOutput2DMap} is a wrapper of \code{brickFromOutputSoil3DTensor} with \code{one.layer=TRUE}.
 
-The argument \code{x} is the name of a GEOtop output keyword. In \code{geotop.inpts} each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. \code{SoilLiqContentTensorFile = "output-tensors/thetaliq"}); a keyword that is not set in \code{geotop.inpts} means that the variable has not been written. The keywords that can be used as \code{x} are listed below, each with a short description. Maps are written every \code{Output*Maps} hours (\code{OutputSoilMaps}, \code{OutputSurfEBALMaps}, \code{OutputMeteoMaps}, \code{OutputVegetationMaps}, \code{OutputSnowMaps}, \code{OutputGlacierMaps}): for each keyword the interval keyword is given, to be passed as \code{timestep}.
+The argument \code{x} is the name of a GEOtop output keyword. In \code{geotop.inpts} each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. \code{SoilLiqContentTensorFile = "output-tensors/thetaliq"}); a keyword that is not set in \code{geotop.inpts} means that the variable has not been written. The keywords that can be used as \code{x} are listed below, each with a short description. Maps are written every \code{Output*Maps} hours (\code{OutputSoilMaps}, \code{OutputSurfEBALMaps}, \code{OutputMeteoMaps}, \code{OutputVegetationMaps}, \code{OutputSnowMaps}, \code{OutputGlacierMaps}): for each keyword the interval keyword is given; it is the default value of \code{timestep} (see \code{\link{geotop_output_mapfile_timestep_keyword}}).
 
 \strong{3D soil variables}, for \code{brickFromOutputSoil3DTensor} (one raster layer per soil layer):
 \describe{
@@ -158,3 +158,4 @@ if (requireNamespace("curl", quietly = TRUE) && curl::has_internet()) {
 \author{
 Emanuele Cordano
 }
+% Please edit documentation in R/brickFromOutput3DTensor.R
