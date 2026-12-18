@@ -15,18 +15,18 @@ NULL
 #' tz <- "Etc/GMT-1" 
 #' out <- backup_geotop_recovery(wpath=wpath,tz=tz)
 #' ## TO DO 
-# library(geotopbricks)
-# 
-# wpath <- "/mnt/e1/local/simulations/eurac_2025_c02/dischma/3d/train_0001/run/L30"
-# tz <- "Etc/GMT-1"
-# rec_keyword <- "SubfolderRecoveryFiles"
-# rec_keyword_backup <- "SubfolderRecoveryBackupFiles"
-# 
-# 
-# rec_time <- get.geotop.recovery.time(recFolder=rec_keyword,wpath=wpath,tz=tz,date=TRUE)
-# rec_directory <- get.geotop.inpts.keyword.value(rec_keyord,wpath=wpath,add_wpath=TRUE)
-# rec_directory_backup <- get.geotop.inpts.keyword.value(rec_keyord,wpath=wpath,add_wpath=TRUE)
-# }
+#' library(geotopbricks)
+#' 
+#' wpath <- "/mnt/e1/local/simulations/eurac_2025_c02/dischma/3d/train_0001/run/L30"
+#' tz <- "Etc/GMT-1"
+#' rec_keyword <- "SubfolderRecoveryFiles"
+#' rec_keyword_backup <- "SubfolderRecoveryBackupFiles"
+#' 
+#' 
+#' rec_time <- get.geotop.recovery.time(recFolder=rec_keyword,wpath=wpath,tz=tz,date=TRUE)
+#' rec_directory <- get.geotop.inpts.keyword.value(rec_keyord,wpath=wpath,add_wpath=TRUE)
+#' rec_directory_backup <- get.geotop.inpts.keyword.value(rec_keyord,wpath=wpath,add_wpath=TRUE)
+#'  }
 
 backup_geotop_recovery <- function(wpath=wpath,recFolder=rec_directory,rec_directory="SubfolderRecoveryFiles",
                                    recBackupFolder=rec_directory_backup,rec_directory_backup="SubfolderRecoveryBackupFiles",tz=tz,date=TRUE,add_wpath=TRUE,format="rec_simtime_%Y%m%d%H%m",verbose=FALSE,...) {
