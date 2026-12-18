@@ -65,28 +65,65 @@ Extracts a brick (3D soil variable) or a raster layer (2D map) from the output m
 \details{
 \code{brickFromOutputSoil3DTensor} and \code{rasterFromOutput2DMap} return 3D or 2D \code{\link[raster]{Raster-class}} objects respectively. \code{rasterFromOutput2DMap} is a wrapper of \code{brickFromOutputSoil3DTensor} with \code{one.layer=TRUE}.
 
-The argument \code{x} is the name of a GEOtop output keyword. In \code{geotop.inpts} each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. \code{SoilLiqContentTensorFile = "output-tensors/thetaliq"}); a keyword that is not set in \code{geotop.inpts} means that the variable has not been written. The output keywords are listed below, grouped by type. The output interval of each group is set by its own keyword (\code{OutputSoilMaps}, \code{OutputSurfEBALMaps}, \code{OutputMeteoMaps}, \code{OutputSnowMaps}, \code{OutputGlacierMaps}, in hours); pass it as \code{timestep}.
+The argument \code{x} is the name of a GEOtop output keyword. In \code{geotop.inpts} each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. \code{SoilLiqContentTensorFile = "output-tensors/thetaliq"}); a keyword that is not set in \code{geotop.inpts} means that the variable has not been written. The keywords that can be used as \code{x} are listed below, each with a short description. Maps are written every \code{Output*Maps} hours (\code{OutputSoilMaps}, \code{OutputSurfEBALMaps}, \code{OutputMeteoMaps}, \code{OutputVegetationMaps}, \code{OutputSnowMaps}, \code{OutputGlacierMaps}): for each keyword the interval keyword is given, to be passed as \code{timestep}.
 
-\strong{3D soil variables} (\code{brickFromOutputSoil3DTensor}, one raster layer per soil layer):
-\itemize{
-  \item \code{"SoilTempTensorFile"}, \code{"SoilAveragedTempTensorFile"}: soil temperature [degC], instantaneous and averaged over the output interval;
-  \item \code{"SoilLiqContentTensorFile"}, \code{"SoilAveragedLiqContentTensorFile"}: volumetric liquid water content [-];
-  \item \code{"SoilIceContentTensorFile"}, \code{"SoilAveragedIceContentTensorFile"}: volumetric ice content [-];
-  \item \code{"SoilLiqWaterPressTensorFile"}: liquid water pressure head [mm];
-  \item \code{"SoilTotWaterPressTensorFile"}: total water pressure head [mm], computed from the total (liquid + ice) water content.
+\strong{3D soil variables}, for \code{brickFromOutputSoil3DTensor} (one raster layer per soil layer):
+\describe{
+  \item{\code{"SoilTempTensorFile"}}{soil temperature of each layer [degC] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilAveragedTempTensorFile"}}{soil temperature of each layer [degC], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilLiqContentTensorFile"}}{volumetric liquid water content of each layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilAveragedLiqContentTensorFile"}}{volumetric liquid water content of each layer [-], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilIceContentTensorFile"}}{volumetric ice content of each layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilAveragedIceContentTensorFile"}}{volumetric ice content of each layer [-], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilLiqWaterPressTensorFile"}}{liquid water pressure head of each layer [mm] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"SoilTotWaterPressTensorFile"}}{total water pressure head of each layer [mm] at the output time, computed from the total (liquid + ice) water content; it can be positive in frozen or saturated layers. Interval keyword: \code{OutputSoilMaps}.}
 }
 
-\strong{2D maps} (\code{rasterFromOutput2DMap}):
-\itemize{
-  \item first soil layer: \code{"FirstSoilLayerTempMapFile"}, \code{"FirstSoilLayerAveragedTempMapFile"}, \code{"FirstSoilLayerLiqContentMapFile"}, \code{"FirstSoilLayerIceContentMapFile"};
-  \item surface water: \code{"LandSurfaceWaterDepthMapFile"}, \code{"ChannelSurfaceWaterDepthMapFile"};
-  \item water table and frozen soil: \code{"WaterTableDepthMapFile"}, \code{"WaterTableDepthFromAboveMapFile"}, \code{"ThawedSoilDepthMapFile"}, \code{"ThawedSoilDepthFromAboveMapFile"};
-  \item radiation: \code{"NetRadiationMapFile"}, \code{"InLongwaveRadiationMapFile"}, \code{"NetLongwaveRadiationMapFile"}, \code{"NetShortwaveRadiationMapFile"}, \code{"InShortwaveRadiationMapFile"}, \code{"DirectInShortwaveRadiationMapFile"}, \code{"ShadowFractionTimeMapFile"};
-  \item surface energy balance: \code{"SurfaceHeatFluxMapFile"}, \code{"SurfaceSensibleHeatFluxMapFile"}, \code{"SurfaceLatentHeatFluxMapFile"}, \code{"SurfaceTempMapFile"}, \code{"EvapotranspirationFromSoilMapFile"};
-  \item meteorology: \code{"PrecipitationMapFile"} (with \code{secondary.suffix}, e.g. \code{"TOTAL"} or \code{"SNOW"}), \code{"NetPrecipitationMapFile"}, \code{"CanopyInterceptedWaterMapFile"}, \code{"AirTempMapFile"}, \code{"WindSpeedMapFile"}, \code{"WindDirMapFile"}, \code{"RelHumMapFile"};
-  \item snow: \code{"SnowDepthMapFile"}, \code{"SWEMapFile"}, \code{"SnowMeltedMapFile"}, \code{"SnowSublMapFile"}, \code{"SnowDurationMapFile"};
-  \item glaciers: \code{"GlacierDepthMapFile"}, \code{"GlacierWaterEqMapFile"}, \code{"GlacierMeltedMapFile"}, \code{"GlacierSublimatedMapFile"}.
+If the keyword \code{SoilPlotDepths} is set in \code{geotop.inpts}, the 3D soil variables are written at those depths instead of at the soil layers, so the raster layers correspond to \code{SoilPlotDepths}.
+
+\strong{2D maps}, for \code{rasterFromOutput2DMap}:
+\describe{
+  \item{\code{"FirstSoilLayerTempMapFile"}}{temperature of the first soil layer [degC] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"FirstSoilLayerAveragedTempMapFile"}}{temperature of the first soil layer [degC], averaged over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"FirstSoilLayerLiqContentMapFile"}}{liquid water content of the first soil layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"FirstSoilLayerIceContentMapFile"}}{ice content of the first soil layer [-] at the output time. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"LandSurfaceWaterDepthMapFile"}}{depth of the water above the land surface [mm] (positive pressure head at the surface, measured vertically). Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"ChannelSurfaceWaterDepthMapFile"}}{water depth in the channel cells [mm]; no value outside the channel network. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"NetRadiationMapFile"}}{net radiation (net short-wave + net long-wave) [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"InLongwaveRadiationMapFile"}}{incoming long-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"NetLongwaveRadiationMapFile"}}{net long-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"NetShortwaveRadiationMapFile"}}{net short-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"InShortwaveRadiationMapFile"}}{incoming short-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"DirectInShortwaveRadiationMapFile"}}{direct (beam) component of the incoming short-wave radiation [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"ShadowFractionTimeMapFile"}}{fraction of the sunlit time steps of the output interval in which the cell is in shadow [-]; -1 when the sun never rose in the interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceHeatFluxMapFile"}}{ground (surface) heat flux [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceSensibleHeatFluxMapFile"}}{sensible heat flux [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceLatentHeatFluxMapFile"}}{latent heat flux [W m-2], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"SurfaceTempMapFile"}}{surface temperature [degC], averaged over the output interval. Interval keyword: \code{OutputSurfEBALMaps}.}
+  \item{\code{"PrecipitationMapFile"}}{precipitation [mm] of the last model time step before the output time; two files are written, total precipitation (\code{secondary.suffix="TOTAL"}) and snowfall (\code{secondary.suffix="SNOW"}). Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"CanopyInterceptedWaterMapFile"}}{water stored on the canopy [mm]; two files are written, liquid water (\code{secondary.suffix="water"}) and snow (\code{secondary.suffix="snow"}). Interval keyword: \code{OutputVegetationMaps}.}
+  \item{\code{"SnowDepthMapFile"}}{snow depth [mm] at the output time. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"GlacierDepthMapFile"}}{glacier depth [mm] at the output time. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"SnowMeltedMapFile"}}{snow melt [mm] cumulated over the output interval. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"SnowSublMapFile"}}{snow sublimation [mm] cumulated over the output interval. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"GlacierMeltedMapFile"}}{glacier melt [mm] cumulated over the output interval. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"GlacierSublimatedMapFile"}}{glacier sublimation [mm] cumulated over the output interval. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"AirTempMapFile"}}{air temperature [degC], averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"WindSpeedMapFile"}}{wind speed [m s-1], averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"WindDirMapFile"}}{wind direction [deg], averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"RelHumMapFile"}}{relative humidity, averaged over the output interval. Interval keyword: \code{OutputMeteoMaps}.}
+  \item{\code{"SWEMapFile"}}{snow water equivalent [mm] at the output time (a snow density map is written with the suffix \code{"DENSITY"}). Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"GlacierWaterEqMapFile"}}{glacier water equivalent [mm] at the output time. Interval keyword: \code{OutputGlacierMaps}.}
+  \item{\code{"SnowDurationMapFile"}}{time with snow cover during the output interval [days]. Interval keyword: \code{OutputSnowMaps}.}
+  \item{\code{"ThawedSoilDepthMapFile"}}{thawed soil (active layer) depth [mm], found scanning the soil column from the bottom upwards; it equals the whole soil depth when the deepest layer is not frozen. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"ThawedSoilDepthFromAboveMapFile"}}{depth of the frozen soil near the surface [mm], found scanning the soil column from the surface downwards; 0 when the first layer is not frozen. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"WaterTableDepthMapFile"}}{water table depth [mm] (depth where the total pressure head is 0), found scanning upwards from the bottom of the thawed soil. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"WaterTableDepthFromAboveMapFile"}}{depth of the first water table from the surface [mm] (e.g. a perched water table), found scanning downwards from the third soil layer (the first one if there are 3 layers or fewer). Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"NetPrecipitationMapFile"}}{net precipitation reaching the soil surface [mm], cumulated over the output interval. Interval keyword: \code{OutputSoilMaps}.}
+  \item{\code{"EvapotranspirationFromSoilMapFile"}}{evapotranspiration from the soil (sum over the soil layers) [mm], cumulated over the output interval. Interval keyword: \code{OutputSoilMaps}.}
 }
+
+The descriptions refer to GEOtop 3.0 (\url{https://github.com/geotopmodel/geotop}, branch \code{v3.0}, files \code{src/geotop/keywords.h}, \code{src/geotop/output.cc} and \code{src/geotop/tables.cc}); other GEOtop versions may use different keyword names (e.g. \code{ThawedDepthMapFile} or \code{IceLiqContentTensorFile} in the GEOtop user manual, \url{https://geotopmodel.github.io/geotop/materials/geotop_manuale.pdf}).
 }
 \examples{
 
