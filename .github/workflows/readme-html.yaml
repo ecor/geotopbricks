@@ -1,0 +1,36 @@
+# Regenerates README.html from README.md at every push that changes README.md
+# and commits it to the same branch.
+name: readme-html
+
+on:
+  push:
+    paths:
+      - README.md
+      - readme2html.sh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  readme-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - name: Render README.html
+        run: sh readme2html.sh
+
+      - name: Commit README.html if it changed
+        run: |
+          if git diff --quiet -- README.html; then
+            echo "README.html already up to date"
+          else
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.html
+            git commit -m "Update README.html from README.md [skip ci]"
+            git push
+          fi
