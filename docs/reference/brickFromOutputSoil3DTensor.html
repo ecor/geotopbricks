@@ -62,7 +62,7 @@
 <span>  tz <span class="op">=</span> <span class="st">"A"</span>,</span>
 <span>  start_date_key <span class="op">=</span> <span class="st">"InitDateDDMMYYYYhhmm"</span>,</span>
 <span>  end_date_key <span class="op">=</span> <span class="st">"EndDateDDMMYYYYhhmm"</span>,</span>
-<span>  timestep <span class="op">=</span> <span class="st">"OutputSoilMaps"</span>,</span>
+<span>  timestep <span class="op">=</span> <span class="fu"><a href="geotop_output_mapfile_timestep_keyword.html">geotop_output_mapfile_timestep_keyword</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  use.read.raster.from.url <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  crs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  projfile <span class="op">=</span> <span class="st">"geotop.proj"</span>,</span>
@@ -113,7 +113,7 @@
 
 
 <dt id="arg-timestep">timestep<a class="anchor" aria-label="anchor" href="#arg-timestep"></a></dt>
-<dd><p>interval between two consecutive output maps. Either a number, in seconds, or (default) the GEOtop keyword of <code>geotop.inpts</code> that sets the output interval of the maps, whose value is in hours. Default is <code>"OutputSoilMaps"</code>; use the keyword of the group the variable belongs to, e.g. <code>"OutputSnowMaps"</code> for snow maps or <code>"OutputMeteoMaps"</code> for meteorological maps (see Details).</p></dd>
+<dd><p>interval between two consecutive output maps. Either a number, in seconds, or the GEOtop keyword of <code>geotop.inpts</code> that sets the output interval of the maps, whose value is in hours (<code>"OutputSoilMaps"</code>, <code>"OutputSurfEBALMaps"</code>, <code>"OutputMeteoMaps"</code>, <code>"OutputVegetationMaps"</code>, <code>"OutputSnowMaps"</code> or <code>"OutputGlacierMaps"</code>). By default it is the interval keyword of <code>x</code>, given by <code><a href="geotop_output_mapfile_timestep_keyword.html">geotop_output_mapfile_timestep_keyword</a></code> (<code>"OutputSoilMaps"</code> for keywords that are not in its table).</p></dd>
 
 
 <dt id="arg-crs-start-from-zero">crs, start.from.zero<a class="anchor" aria-label="anchor" href="#arg-crs-start-from-zero"></a></dt>
@@ -139,7 +139,7 @@
     <div id="details">
     <h2>Details</h2>
     <p><code>brickFromOutputSoil3DTensor</code> and <code>rasterFromOutput2DMap</code> return 3D or 2D <code><a href="https://rdrr.io/pkg/raster/man/Raster-classes.html" class="external-link">Raster-class</a></code> objects respectively. <code>rasterFromOutput2DMap</code> is a wrapper of <code>brickFromOutputSoil3DTensor</code> with <code>one.layer=TRUE</code>.</p>
-<p>The argument <code>x</code> is the name of a GEOtop output keyword. In <code>geotop.inpts</code> each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. <code>SoilLiqContentTensorFile = "output-tensors/thetaliq"</code>); a keyword that is not set in <code>geotop.inpts</code> means that the variable has not been written. The keywords that can be used as <code>x</code> are listed below, each with a short description. Maps are written every <code>Output*Maps</code> hours (<code>OutputSoilMaps</code>, <code>OutputSurfEBALMaps</code>, <code>OutputMeteoMaps</code>, <code>OutputVegetationMaps</code>, <code>OutputSnowMaps</code>, <code>OutputGlacierMaps</code>): for each keyword the interval keyword is given, to be passed as <code>timestep</code>.</p>
+<p>The argument <code>x</code> is the name of a GEOtop output keyword. In <code>geotop.inpts</code> each of these keywords sets the prefix of the files written by GEOtop for that variable (e.g. <code>SoilLiqContentTensorFile = "output-tensors/thetaliq"</code>); a keyword that is not set in <code>geotop.inpts</code> means that the variable has not been written. The keywords that can be used as <code>x</code> are listed below, each with a short description. Maps are written every <code>Output*Maps</code> hours (<code>OutputSoilMaps</code>, <code>OutputSurfEBALMaps</code>, <code>OutputMeteoMaps</code>, <code>OutputVegetationMaps</code>, <code>OutputSnowMaps</code>, <code>OutputGlacierMaps</code>): for each keyword the interval keyword is given; it is the default value of <code>timestep</code> (see <code><a href="geotop_output_mapfile_timestep_keyword.html">geotop_output_mapfile_timestep_keyword</a></code>).</p>
 <p><strong>3D soil variables</strong>, for <code>brickFromOutputSoil3DTensor</code> (one raster layer per soil layer):</p><dl><dt><code>"SoilTempTensorFile"</code></dt>
 <dd><p>soil temperature of each layer [degC] at the output time. Interval keyword: <code>OutputSoilMaps</code>.</p></dd>
 

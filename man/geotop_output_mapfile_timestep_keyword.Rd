@@ -33,4 +33,3 @@ geotop_output_mapfile_timestep_keyword()
 \author{
 Emanuele Cordano
 }
-% Please edit documentation in R/geotop_output_mapfile_timestep_keyword.R

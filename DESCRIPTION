@@ -13,14 +13,13 @@ Description: It analyzes raster maps and other information as input/output
     examples with simulation cases of GEOtop 2.x/3.x are presented in the package.
     Any information about the GEOtop Distributed Hydrological Model can be found in the provided documentation.
 Version: 1.5.9.6
-Date: 2026-05-26
+Date: 2026-12-18
 Repository: http://cran.r-project.org/
 Depends:
     R (>= 4.1.0),methods,raster,stringr,zoo,sf
 Imports:
     terra,lubridate
 Suggests:
-    soilwater,
-    curl
+    soilwater,curl
 URL: https://github.com/ecor/geotopbricks
 RoxygenNote: 7.3.2

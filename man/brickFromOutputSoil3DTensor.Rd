@@ -158,4 +158,3 @@ if (requireNamespace("curl", quietly = TRUE) && curl::has_internet()) {
 \author{
 Emanuele Cordano
 }
-% Please edit documentation in R/brickFromOutput3DTensor.R

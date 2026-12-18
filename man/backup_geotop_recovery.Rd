@@ -35,3 +35,23 @@ a data frame with copied backup recovery files'name.
 \description{
 Backup a recovary directory/folder
 }
+\examples{
+
+\dontrun{
+wpath <- "/mnt/e1/local/simulations/eurac_2025_c02/dischma/3d/train_0001/run/L30"
+tz <- "Etc/GMT-1" 
+out <- backup_geotop_recovery(wpath=wpath,tz=tz)
+## TO DO 
+library(geotopbricks)
+
+wpath <- "/mnt/e1/local/simulations/eurac_2025_c02/dischma/3d/train_0001/run/L30"
+tz <- "Etc/GMT-1"
+rec_keyword <- "SubfolderRecoveryFiles"
+rec_keyword_backup <- "SubfolderRecoveryBackupFiles"
+
+
+rec_time <- get.geotop.recovery.time(recFolder=rec_keyword,wpath=wpath,tz=tz,date=TRUE)
+rec_directory <- get.geotop.inpts.keyword.value(rec_keyord,wpath=wpath,add_wpath=TRUE)
+rec_directory_backup <- get.geotop.inpts.keyword.value(rec_keyord,wpath=wpath,add_wpath=TRUE)
+ }
+}
